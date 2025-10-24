@@ -5,18 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>쥐 미로 탈출 시뮬레이션</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .cell {
-            transition: background-color 0.3s;
-        }
-        .mouse {
-            animation: bounce 0.5s infinite;
-        }
-        @keyframes bounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-gray-900 min-h-screen flex flex-col items-center justify-center p-4">
     <div class="max-w-6xl w-full">
@@ -31,6 +20,15 @@
                         <option value="15" selected>15x15</option>
                         <option value="20">20x20</option>
                         <option value="25">25x25</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="text-white">난이도:</label>
+                    <select id="difficulty" class="bg-gray-700 text-white px-4 py-2 rounded">
+                        <option value="easy">쉬움</option>
+                        <option value="medium" selected>보통</option>
+                        <option value="hard">어려움</option>
+                        <option value="expert">전문가</option>
                     </select>
                 </div>
                 <div class="flex items-center gap-2">
@@ -86,6 +84,30 @@
         </div>
 
         <div id="status" class="text-center text-white text-xl mb-4 h-8"></div>
+
+        <!-- 통계 정보 -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+            <div class="stat-card rounded-lg p-4 text-center">
+                <div class="text-gray-400 text-sm mb-1">방문한 셀</div>
+                <div id="stat-visited" class="stat-value text-2xl font-bold text-blue-400">0</div>
+            </div>
+            <div class="stat-card rounded-lg p-4 text-center">
+                <div class="text-gray-400 text-sm mb-1">백트래킹</div>
+                <div id="stat-backtrack" class="stat-value text-2xl font-bold text-purple-400">0</div>
+            </div>
+            <div class="stat-card rounded-lg p-4 text-center">
+                <div class="text-gray-400 text-sm mb-1">최적 경로</div>
+                <div id="stat-path" class="stat-value text-2xl font-bold text-yellow-400">0</div>
+            </div>
+            <div class="stat-card rounded-lg p-4 text-center">
+                <div class="text-gray-400 text-sm mb-1">탐색 시간</div>
+                <div id="stat-time" class="stat-value text-2xl font-bold text-green-400">0s</div>
+            </div>
+            <div class="stat-card rounded-lg p-4 text-center">
+                <div class="text-gray-400 text-sm mb-1">효율성</div>
+                <div id="stat-efficiency" class="stat-value text-2xl font-bold text-red-400">0%</div>
+            </div>
+        </div>
 
         <div class="flex justify-center overflow-auto">
             <div id="maze" class="inline-block bg-gray-800 rounded-lg p-4"></div>
